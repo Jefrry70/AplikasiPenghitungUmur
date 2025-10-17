@@ -97,15 +97,13 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(220, 220, 220)
-                                .addComponent(txtHariUlangTahunBerikutnya))
-                            .addGroup(layout.createSequentialGroup()
                                 .addComponent(dateChooserTanggalLahir, javax.swing.GroupLayout.DEFAULT_SIZE, 106, Short.MAX_VALUE)
                                 .addGap(20, 20, 20)
                                 .addComponent(btnHitung)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnKeluar))
-                            .addComponent(txtUmur))
+                            .addComponent(txtUmur)
+                            .addComponent(txtHariUlangTahunBerikutnya))
                         .addGap(31, 31, 31))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel4)
@@ -183,7 +181,8 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         peristiwaThread = new Thread(() -> {
             try {
                 txtAreaPeristiwa.setText("Tunggu, sedang mengambil data...\n");
-                helper.getPeristiwaBarisPerBaris(ulangTahunBerikutnya, txtAreaPeristiwa, () -> stopFetching);
+                helper.getPeristiwaBarisPerBaris(ulangTahunBerikutnya, txtAreaPeristiwa);
+
 
                 if (!stopFetching) {
                     javax.swing.SwingUtilities.invokeLater(() ->
